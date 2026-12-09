@@ -186,10 +186,8 @@
   layout();
   addEventListener('resize', () => { layout(); draw(done ? end : clock); });
 
-  // Reduced motion, or a second visit in the same tab session: show the finished word at once.
-  const seen = (() => { try { return sessionStorage.getItem('swung-intro') === 'seen'; } catch { return false; } })();
-  try { sessionStorage.setItem('swung-intro', 'seen'); } catch {}
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || seen) {
+  // Every visit opens on the swing. With Reduce Motion on, only the finished word shows.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     finish();
   } else {
     // A click, tap or key press skips to the end. Wait for the font so the word's first frame
