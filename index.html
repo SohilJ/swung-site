@@ -126,16 +126,16 @@ footer a:hover { color: var(--text); }
   <a href="mailto:hi@swung.golf">hi@swung.golf</a>
 </footer>
 
-<script src="intro/swing.js"></script>
-<script src="intro/render.js"></script>
-<script src="intro/morph.js"></script>
+<script src="intro/swing.js?v=3"></script>
+<script src="intro/render.js?v=3"></script>
+<script src="intro/morph.js?v=3"></script>
 <script>
 // Fade the form in as the word locks in (or at once when the intro is skipped).
 const ready = () => document.body.classList.add('ready');
 document.addEventListener('intro-locking', ready);
 document.addEventListener('intro-done', ready);
 </script>
-<script src="intro/intro.js"></script>
+<script src="intro/intro.js?v=3"></script>
 <script>
 // Waitlist submit (Google Form formResponse backend). The form also has hand and Watch
 // questions; this page leaves them blank.
