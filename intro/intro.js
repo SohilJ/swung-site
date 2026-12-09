@@ -145,15 +145,19 @@
     let h = vh * (vw > 700 ? 1.25 : 1), w = h * STAGE_W / STAGE_H;
     if (w > vw) { w = vw; h = w * STAGE_H / STAGE_W; }
     const lift = vh > 520 ? Math.min(0.12 * vh, 110) : 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    canvas.style.width = w + 'px';
-    canvas.style.height = h + 'px';
+    // Snap size and position to whole device pixels. A canvas at a fractional position, or
+    // drawn at a size slightly off its backing store, gets resampled by the browser and every
+    // block edge goes soft.
+    const dpr = window.devicePixelRatio || 1;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
+    canvas.style.width = canvas.width / dpr + 'px';
+    canvas.style.height = canvas.height / dpr + 'px';
+    canvas.style.left = Math.round((vw - canvas.width / dpr) / 2 * dpr) / dpr + 'px';
     unit = canvas.width / STAGE_W;
     // Tell the page where the word's bottom edge is, in CSS pixels, so the form sits under it.
     const box = Render.wordBox({ x: 0, y: 0, w: canvas.width, h: canvas.height }, wordOpts());
-    const top = (vh - h) / 2 - lift;
+    const top = Math.round(((vh - h) / 2 - lift) * dpr) / dpr;
     canvas.style.top = top + 'px';
     document.documentElement.style.setProperty('--word-bottom', `${top + (box.y + box.h) / dpr}px`);
     document.documentElement.style.setProperty('--word-width', `${box.w / dpr}px`);
